@@ -157,6 +157,20 @@ Alle Orte, Firmen, Personen sind fiktiv. Kein Tracking, keine externen Skripte a
     </ul>
   </div>
 
+  <div class="box">
+    <h4>Weitersagen</h4>
+    <div class="shares">
+      <button class="sh main" onclick="shareStart()">Spiel teilen</button>
+      <a class="sh" id="st-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="sh" id="st-tg" target="_blank" rel="noopener">Telegram</a>
+      <a class="sh" id="st-x" target="_blank" rel="noopener">X</a>
+      <a class="sh" id="st-fb" target="_blank" rel="noopener">Facebook</a>
+      <a class="sh" id="st-mail">E-Mail</a>
+      <button class="sh" onclick="copyStart()">Link kopieren</button>
+    </div>
+    <p class="meta" id="startMsg" style="margin:0"></p>
+  </div>
+
   <button class="btn" onclick="start()">Spiel starten →</button>
   <p class="meta" style="margin-top:14px">Dauer: etwa 5 Minuten · keine Anmeldung · keine Daten</p>
 </section>
@@ -463,6 +477,29 @@ async function downloadCard(){
   const b=await cardBlob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='leuchtturm-plan-ergebnis.png';a.click();
   $('shareMsg').textContent='Bild gespeichert. Den Link kannst du mit „Link kopieren" dazulegen.';
 }
+
+/* ===== Teilen ab dem Startbildschirm (ohne Ergebnis) ===== */
+function startUrl(){return BASE+'?utm_source=share&utm_medium=start';}
+function startText(){return 'Sechs Tricks, mit denen Verschwörungserzählungen entstehen – du baust sie selbst nach und erkennst sie danach überall. „Der Leuchtturm-Plan", 5 Minuten:';}
+function setStartLinks(){
+  const u=encodeURIComponent(startUrl()),t=encodeURIComponent(startText());
+  $('st-wa').href='https://wa.me/?text='+t+'%20'+u;
+  $('st-tg').href='https://t.me/share/url?url='+u+'&text='+t;
+  $('st-x').href='https://twitter.com/intent/tweet?text='+t+'&url='+u;
+  $('st-fb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('st-mail').href='mailto:?subject='+encodeURIComponent('Der Leuchtturm-Plan – kennst du die Tricks?')+'&body='+t+'%20'+u;
+}
+async function shareStart(){
+  try{if(navigator.share){await navigator.share({title:'Der Leuchtturm-Plan',text:startText(),url:startUrl()});return;}}
+  catch(e){if(e&&e.name==='AbortError')return;}
+  copyStart();
+}
+function copyStart(){
+  const t=startText()+' '+startUrl();
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>$('startMsg').textContent='Text und Link kopiert – jetzt einfügen, wo du willst.').catch(()=>$('startMsg').textContent=t);}
+  else $('startMsg').textContent=t;
+}
+setStartLinks();
 challengeBanner();
 
 buildRounds();

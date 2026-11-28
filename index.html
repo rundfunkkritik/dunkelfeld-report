@@ -224,6 +224,17 @@ text-transform: uppercase;
 color: #e8c547;
 }
 
+.game-feature { max-width: 720px; margin: 0 auto; padding: 1.5rem 2rem 0.5rem; animation: fadeInUp 0.5s ease-out both; }
+.game-card { display: flex; align-items: center; gap: 1.2rem; border: 2px solid #e8c547; border-radius: 4px; padding: 1.3rem 1.5rem; background: linear-gradient(135deg, rgba(232,197,71,0.16), rgba(232,197,71,0.04)); text-decoration: none; transition: background 0.15s, transform 0.15s, box-shadow 0.15s; }
+.game-card:hover { background: linear-gradient(135deg, rgba(232,197,71,0.24), rgba(232,197,71,0.08)); text-decoration: none; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+.game-body { flex: 1; }
+.game-label { font-family: 'Courier New', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #e8c547; margin-bottom: 0.4rem; }
+.game-title { font-size: 1.35rem; font-weight: bold; color: #f4f4f5; margin-bottom: 0.35rem; }
+.game-desc { color: #a0a0a8; font-size: 0.92rem; line-height: 1.55; }
+.game-btn { flex-shrink: 0; font-family: 'Courier New', monospace; font-size: 0.75rem; font-weight: bold; letter-spacing: 0.15em; text-transform: uppercase; color: #0a0a0a; background: #e8c547; padding: 0.7rem 1.1rem; border-radius: 2px; }
+@media (max-width: 560px) { .game-card { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .game-feature { animation: none; } }
+
 .zero-feature {
   max-width: 720px;
   margin: 0 auto;
@@ -298,6 +309,16 @@ color: #e8c547;
 <div class="search-bar">
 <input type="text" id="q" placeholder="Volltext durchsuchen … (z.B. Palantir, WHO, BlackRock)" onkeydown="if(event.key==='Enter')goSearch()">
 <button onclick="goSearch()">Suchen</button>
+</div>
+<div class="game-feature">
+<a href="spiel-leuchtturm-plan.html" class="game-card">
+<div class="game-body">
+<div class="game-label">● Das Spiel — 6 Runden, ca. 5 Minuten</div>
+<div class="game-title">Der Leuchtturm-Plan: Bau dir eine Verschwörung</div>
+<div class="game-desc">Schlüpf in die Rolle eines anonymen Kanalbetreibers und wende sechs Tricks selbst an. Wer sie einmal benutzt hat, erkennt sie überall.</div>
+</div>
+<span class="game-btn">Jetzt spielen →</span>
+</a>
 </div>
 <div class="archive-cta">
 <a href="themen.html">→ Alle 504 Beiträge im Themen-Archiv durchsuchen</a>

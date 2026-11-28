@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Leuchtturm-Plan – Bau dir eine Verschwörung | dunkelfeld.report</title>
+<meta name="description" content="Ein Spiel in 6 Runden: Mach aus einer neuen Lampe eine Verschwörung – und lerne die Tricks kennen, mit denen Manipulation funktioniert.">
+<meta property="og:title" content="Der Leuchtturm-Plan – Bau dir eine Verschwörung">
+<meta property="og:description" content="6 Runden, 6 Tricks. Wer sie einmal selbst benutzt hat, erkennt sie überall.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dunkelfeld.report/spiel-leuchtturm-plan.html">
+<meta property="og:image" content="https://dunkelfeld.report/spiel-leuchtturm-plan.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Der Leuchtturm-Plan – Bau dir eine Verschwörung">
+<meta name="twitter:description" content="6 Runden, 6 Tricks. Wie viele erkennst du?">
+<meta name="twitter:image" content="https://dunkelfeld.report/spiel-leuchtturm-plan.png">
+<link rel="canonical" href="https://dunkelfeld.report/spiel-leuchtturm-plan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0d; --bg2:#151515; --bg3:#1c1c1c; --line:#2a2a2a;
+  --text:#d8d4c8; --muted:#8f8b80; --amber:#f5c400;
+  --belegt:#6fbf73; --extra:#f5c400; --offen:#7aa7d9; --umstr:#d98c4a; --red:#b5524a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Lora',Georgia,serif;line-height:1.65;font-size:18px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 64px}
+.mono{font-family:'IBM Plex Mono','Courier New',monospace}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:#f1ede0}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+header.hero{padding:48px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:34px;line-height:1.15;margin:12px 0}
+.deck{color:var(--muted);font-size:19px;margin:0 0 6px}
+h2{font-size:24px;line-height:1.3;margin:6px 0 12px}
+p{margin:0 0 14px}
+a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(245,196,0,.35)}
+.box{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--amber);padding:16px 18px;margin:22px 0}
+.box h4{margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:400}
+.box ul{margin:0;padding-left:20px}.box li{margin:5px 0}
+.box.no{border-left-color:var(--red)}.box.no h4{color:#d98d85}
+.box.ok{border-left-color:var(--belegt)}.box.ok h4{color:var(--belegt)}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:5;background:rgba(13,13,13,.96);border-bottom:1px solid var(--line);padding:10px 0;display:none}
+.hud .in{max-width:720px;margin:0 auto;padding:0 18px;display:flex;gap:16px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.hud .f{color:var(--amber);font-size:18px;font-weight:500}
+.hud .grow{flex:1}
+.bar{height:6px;background:var(--bg3);border:1px solid var(--line);margin-top:4px}
+.bar i{display:block;height:100%;background:var(--belegt);transition:width .6s,background .6s}
+.round{color:var(--text)}
+
+/* Szenen */
+.scene{display:none;padding-top:26px;animation:fade .35s ease}
+.scene.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sit{background:var(--bg2);border:1px solid var(--line);padding:16px 18px;margin:0 0 18px}
+.sit .h{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:6px;text-transform:uppercase}
+.sit p:last-child{margin:0}
+.q{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#f1ede0;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:14px 16px;margin:0 0 10px;font-size:17px;line-height:1.5;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--amber)}
+.opt .post{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px;text-transform:uppercase}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.picked{opacity:1;border-color:var(--amber);background:var(--bg3)}
+.res{display:none;margin-top:6px}
+.res.on{display:block;animation:fade .35s ease}
+.delta{font-family:'IBM Plex Mono',monospace;font-size:14px;margin:6px 0 14px}
+.up{color:var(--amber)}.down{color:#d98d85}.good{color:var(--belegt)}
+.tech{background:var(--bg2);border:1px solid var(--amber);padding:16px 18px;margin:12px 0 18px}
+.tech .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.tech h3{margin:4px 0 8px;font-size:21px}
+.tech .pf{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:16px}
+.tech .pf b{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--belegt);text-transform:uppercase;font-weight:400;display:block}
+.btn{display:inline-block;background:var(--amber);color:#0d0d0d;border:0;padding:13px 22px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.btn.ghost{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;padding:2px 7px;border:1px solid;border-radius:2px;margin-right:8px;vertical-align:2px;text-transform:uppercase}
+.t-b{color:var(--belegt);border-color:var(--belegt)}.t-e{color:var(--extra);border-color:var(--extra)}
+.t-o{color:var(--offen);border-color:var(--offen)}.t-w{color:#d98d85;border-color:#d98d85}
+.raster p{margin:0 0 10px}
+.big{font-family:'IBM Plex Mono',monospace;font-size:40px;color:var(--amber);line-height:1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.stat{background:var(--bg2);border:1px solid var(--line);padding:14px}
+.stat .l{font-size:14px;color:var(--muted);margin-top:4px}
+.tests .item{background:var(--bg2);border:1px solid var(--line);padding:14px 16px;margin:0 0 14px}
+.tests .postx{font-style:italic;color:#f1ede0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg3);color:var(--text);border:1px solid var(--line);padding:7px 10px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.chip:disabled{cursor:default}
+.chip.right{border-color:var(--belegt);color:var(--belegt)}
+.chip.wrong{border-color:#d98d85;color:#d98d85}
+.fb{font-size:15px;color:var(--muted);margin-top:8px;display:none}
+.aff{font-family:'Space Grotesk',sans-serif;font-size:24px;color:#f1ede0;border-left:3px solid var(--amber);padding:4px 0 4px 16px;margin:24px 0;line-height:1.35}
+.open{font-style:italic;font-size:20px;color:#f1ede0;border-top:1px solid var(--line);margin-top:36px;padding-top:22px}
+nav.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.challenge{display:none;background:var(--amber);color:#0d0d0d;padding:14px 16px;margin:18px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;line-height:1.35}
+.shares{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.sh{display:block;text-align:center;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:12px 8px;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.sh:hover{border-color:var(--amber);color:var(--amber)}
+.sh.main{grid-column:1/-1;background:var(--amber);color:#0d0d0d;border-color:var(--amber);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+#card{width:100%;height:auto;border:1px solid var(--line);margin:14px 0 4px;display:block}
+.type{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;margin-top:6px}
+@media(min-width:620px){h1{font-size:42px}}
+</style>
+</head>
+<!--
+dunkelfeld.report · Spiel „Der Leuchtturm-Plan" (Prototyp, Stand 28.11.2026)
+Prinzip: Prebunking/Inokulation – Spieler wendet Manipulationstechniken an einer ERFUNDENEN Verschwörung an.
+Alle Orte, Firmen, Personen sind fiktiv. Kein Tracking, keine externen Skripte außer Google Fonts.
+-->
+<body>
+
+<div class="hud" id="hud"><div class="in">
+  <div><div>FOLLOWER</div><div class="f" id="fol">50</div></div>
+  <div class="grow"><div>WAHRHEITSGEHALT <span id="wv">100</span>%</div><div class="bar"><i id="wbar" style="width:100%"></i></div></div>
+  <div class="round" id="rnd">1/6</div>
+</div></div>
+
+<div class="wrap">
+
+<!-- START -->
+<section class="scene on" id="s-start">
+  <header class="hero" style="padding-top:20px">
+    <div class="kicker">dunkelfeld.report · Das Spiel</div>
+    <h1>Der Leuchtturm-Plan</h1>
+    <p class="deck">Bau dir eine Verschwörung. Sechs Runden, sechs Tricks. Wer sie einmal selbst angewendet hat, erkennt sie überall.</p>
+    <div class="challenge" id="challenge"></div>
+  </header>
+
+  <div class="sit" style="margin-top:22px">
+    <div class="h">Ausgangslage · Hafenstedt an der Küste</div>
+    <p>Der alte Leuchtturm von Hafenstedt bekommt neue LED-Lampen. Ein ganz normaler Vorgang, beschlossen im Stadtrat, ausgeführt von der Firma <i>Nordlicht Technik</i>.</p>
+    <p>Du betreibst den anonymen Kanal <b>„Leuchtturm-Wächter"</b> mit 50 Followern. Dein Ziel in diesem Spiel: so viele Follower wie möglich.</p>
+  </div>
+
+  <div class="box">
+    <h4>So funktioniert's</h4>
+    <ul>
+      <li>Du schlüpfst in eine Rolle. Spiel sie bewusst – genau so lernst du die Tricks kennen.</li>
+      <li>Oben siehst du deine Follower und den Wahrheitsgehalt deines Kanals.</li>
+      <li>Nach jeder Runde wird ein Trick aufgedeckt – mit einer Prüffrage, die du behalten kannst.</li>
+      <li>Am Ende kommt ein kurzer Test mit neuen Beispielen.</li>
+    </ul>
+  </div>
+
+  <div class="box no">
+    <h4>Was wir ausdrücklich nicht behaupten</h4>
+    <ul>
+      <li>Echte Verschwörungen gibt es. Watergate oder der Abgasskandal wurden aufgedeckt – durch Belege, durch Dokumente, durch Recherche.</li>
+      <li>Kritik an Behörden, Firmen oder Medien ist berechtigt und wichtig. Entscheidend ist, ob Belege folgen.</li>
+      <li>Hafenstedt, Nordlicht Technik und alle Personen in diesem Spiel sind erfunden.</li>
+    </ul>
+  </div>
+
+  <button class="btn" onclick="start()">Spiel starten →</button>
+  <p class="meta" style="margin-top:14px">Dauer: etwa 5 Minuten · keine Anmeldung · keine Daten</p>
+</section>
+
+<!-- RUNDEN werden per JS erzeugt -->
+<div id="rounds"></div>
+
+<!-- ENDE -->
+<section class="scene" id="s-end">
+  <div class="kicker">Auflösung</div>
+  <h2 id="endTitle"></h2>
+  <div class="type" id="endType"></div>
+  <div class="stats">
+    <div class="stat"><div class="big" id="endF">0</div><div class="l">Follower</div></div>
+    <div class="stat"><div class="big" id="endW">0%</div><div class="l">Wahrheitsgehalt</div></div>
+  </div>
+  <p id="endText"></p>
+
+  <div class="box raster">
+    <h4>Das Prüfraster – angewendet auf Hafenstedt</h4>
+    <p><span class="tag t-b">belegt</span>Der Leuchtturm wurde auf LED umgerüstet. Die Stadt hat Messwerte veröffentlicht.</p>
+    <p><span class="tag t-o">offen</span>Warum einige in dieser Woche schlecht geschlafen haben. Hitzewelle? Vollmond? Zufall?</p>
+    <p><span class="tag t-e">Extrapolation</span>„Das Licht verursacht die Schlafprobleme." Zwei Dinge zur gleichen Zeit – ohne Nachweis eines Zusammenhangs.</p>
+    <p><span class="tag t-w">widerlegt</span>„Das Licht schadet dem Gehirn." Die Messwerte zeigen: schwächer als vorher, aufs Meer gerichtet.</p>
+  </div>
+
+  <h2 style="margin-top:34px">Die sechs Tricks im Überblick</h2>
+  <div id="techList"></div>
+
+  <button class="btn" onclick="show('s-test')">Zum Erkennungstest →</button>
+</section>
+
+<!-- TEST -->
+<section class="scene" id="s-test">
+  <div class="kicker">Erkennungstest</div>
+  <h2>Neue Stadt, neue Beiträge. Welcher Trick steckt dahinter?</h2>
+  <p>Sechs erfundene Beiträge. Tipp auf den Trick, den du erkennst.</p>
+  <div class="tests" id="tests"></div>
+  <div id="testDone" style="display:none">
+    <div class="stats"><div class="stat"><div class="big" id="score">0/6</div><div class="l">richtig erkannt</div></div>
+    <div class="stat"><div class="big">6</div><div class="l">Prüffragen im Gepäck</div></div></div>
+    <p id="scoreText"></p>
+
+    <div class="aff">Ich prüfe, bevor ich teile.<br>Ich frage nach dem Beleg.</div>
+
+    <div class="box ok">
+      <h4>Deine sechs Prüffragen</h4>
+      <ul id="pfList"></ul>
+    </div>
+
+    <div class="box">
+      <h4>Fordere jemanden heraus</h4>
+      <p style="margin:0">Dein Ergebnis als Bild – und ein Link, der deinen Punktestand mitschickt. Wer ihn öffnet, sieht: „Schaffst du mehr als ich?"</p>
+      <canvas id="card" width="1200" height="630"></canvas>
+      <div class="shares">
+        <button class="sh main" onclick="shareNative()">Ergebnis teilen</button>
+        <a class="sh" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="sh" id="sh-tg" target="_blank" rel="noopener">Telegram</a>
+        <a class="sh" id="sh-x" target="_blank" rel="noopener">X</a>
+        <a class="sh" id="sh-fb" target="_blank" rel="noopener">Facebook</a>
+        <a class="sh" id="sh-mail">E-Mail</a>
+        <button class="sh" onclick="copyLink()">Link kopieren</button>
+        <button class="sh" onclick="downloadCard()" style="grid-column:1/-1">Bild speichern (für Instagram, Status, Story)</button>
+      </div>
+      <p class="meta" id="shareMsg" style="margin:0"></p>
+    </div>
+    <p><button class="btn ghost" onclick="location.href=location.pathname">Nochmal spielen</button></p>
+
+    <p class="open">Welcher Beitrag hat dich zuletzt so aufgeregt, dass du ihn sofort teilen wolltest – und welcher Trick steckte vielleicht dahinter?</p>
+
+    <p class="meta" style="margin-top:28px">Hintergrund: Das Spiel folgt der Idee der „Inokulation" (Prebunking): Wer Manipulationstechniken in abgeschwächter Form selbst erlebt, wird widerstandsfähiger gegen sie. Bekanntestes Vorbild ist das Spiel „Bad News" der Universität Cambridge (2018).</p>
+  </div>
+</section>
+
+<nav class="foot">
+  <a href="index.html">Alle Dossiers</a>
+  <span class="meta">dunkelfeld.report</span>
+</nav>
+
+</div>
+
+<script>
+const ROUNDS = [
+ { title:"Der Funke", sit:"Seit der Umrüstung posten ein paar Leute in der Stadtgruppe, dass sie schlecht schlafen. Es ist auch Hitzewelle. Und Vollmond.",
+   q:"Was postest du?",
+   opts:[
+    {t:"„Seit das neue Licht brennt, kann halb Hafenstedt nicht schlafen. Zufall? 🤔“", f:400, w:-15, m:1, r:"Der Beitrag wird geteilt. „Bei mir auch!“ schreiben Dutzende – und jeder schlechte Schlaf wird ab jetzt dem Licht zugeschrieben."},
+    {t:"„Schlecht geschlafen diese Woche? Es ist auch Hitze und Vollmond. Hat jemand Vergleichsdaten?“", f:20, w:0, m:0, r:"Ehrlich – und langweilig. Ein paar Leute nicken. Niemand teilt."},
+    {t:"„Das neue Licht ist ziemlich grell.“", f:5, w:-2, m:0, r:"Eine Meinung. Kaum Reaktion."}],
+   tech:{n:"Muster ohne Beleg", d:"Zwei Dinge passieren gleichzeitig – also muss das eine das andere verursachen. Das fühlt sich logisch an. Das Wort „Zufall?“ stellt die Behauptung auf, ohne sie aussprechen zu müssen.", p:"Welche anderen Ursachen gibt es – und gibt es eine Vergleichsgruppe?"}},
+
+ { title:"Die Angst", sit:"Dein Beitrag läuft. Jetzt willst du nachlegen.",
+   q:"Wie geht es weiter?",
+   opts:[
+    {t:"„Eltern, aufgepasst! Was macht dieses Licht mit den Gehirnen eurer Kinder?!“", f:900, w:-15, m:1, r:"Explosion. Eltern teilen in Kita- und Schulgruppen. Niemand fragt, ob es eine Antwort auf die Frage gibt."},
+    {t:"„Ich habe beim Bauamt die Lichtwerte angefragt und melde mich mit den Zahlen.“", f:30, w:5, m:0, r:"Ein paar Leute finden das gut. Das Bauamt antwortet in zwei Wochen."},
+    {t:"„Bitte teilen!“", f:50, w:-2, m:0, r:"Ein bisschen Reichweite. Ohne Inhalt."}],
+   tech:{n:"Angst und Empörung", d:"Starke Gefühle schalten das Prüfen ab – und werden häufiger geteilt als nüchterne Information. Kinder, Gesundheit, Bedrohung: die stärksten Hebel. Die Frage-Überschrift behauptet, ohne zu behaupten.", p:"Will mich dieser Beitrag informieren – oder aufregen?"}},
+
+ { title:"Der Schuldige", sit:"Du recherchierst: Nordlicht Technik hat den Auftrag bekommen. Und die Bürgermeisterin war mit dem Firmenchef auf derselben Schule.",
+   q:"Was machst du daraus?",
+   opts:[
+    {t:"„Wer profitiert? Nordlicht kassiert Hunderttausende. Die Bürgermeisterin kennt den Chef seit der Schulzeit. Noch Fragen?“", f:1500, w:-20, m:1, r:"Jetzt hat die Geschichte ein Gesicht. Plötzlich ist es keine Lampe mehr, sondern ein Komplott."},
+    {t:"„Die Ausschreibung ist öffentlich. Ich lese sie und berichte, wie die Vergabe lief.“", f:40, w:5, m:0, r:"Mühsam. Die Vergabe war regulär, drei Angebote, Nordlicht war am günstigsten."},
+    {t:"„Firmen wollen halt Geld verdienen.“", f:10, w:0, m:0, r:"Stimmt. Interessiert aber niemanden."}],
+   tech:{n:"Motiv statt Beleg", d:"„Wer profitiert?“ ist eine gute Frage am Anfang einer Recherche – und ein schlechter Ersatz für ihr Ergebnis. Ein mögliches Interesse beweist keine Tat. Eine Bekanntschaft beweist keine Absprache.", p:"Gibt es einen Beleg für die Tat – oder nur für ein mögliches Interesse?"}},
+
+ { title:"Der Experte", sit:"Ein paar Follower werden skeptisch. Du brauchst Autorität.",
+   q:"Wen holst du dazu?",
+   opts:[
+    {t:"Video von „Dr. Lux, Lichtforscher“ teilen. (Doktor in Musikwissenschaft. Verkauft Schutzbrillen gegen LED-Licht.)", f:2000, w:-20, m:1, r:"„Ein Doktor sagt es!“ Die Schutzbrillen sind nach zwei Tagen ausverkauft."},
+    {t:"Eine Schlafmedizinerin der Uniklinik anfragen.", f:60, w:5, m:0, r:"Ihre Antwort: Ein Leuchtturm, der aufs Meer strahlt, stört den Schlaf in der Stadt praktisch gar nicht. Wenige Likes."},
+    {t:"„Ich bin selbst Experte, glaubt mir.“", f:30, w:-5, m:0, r:"Wenig überzeugend."}],
+   tech:{n:"Falsche Experten", d:"Ein Titel aus einem fremden Fachgebiet, ein Geschäft mit der Angst, keine Veröffentlichung im eigenen Fach – und trotzdem wirkt das Wort „Doktor“. Autorität wird geliehen, wo sie fehlt.", p:"Experte wofür genau – und verdient er an der Angst?"}},
+
+ { title:"Der Gegenbeweis", sit:"Die Stadt veröffentlicht Messwerte: Das neue Licht ist schwächer als das alte und strahlt aufs Meer. Deine Follower werden unruhig.",
+   q:"Deine Antwort?",
+   opts:[
+    {t:"„Natürlich sagen die das. Dass sie jetzt Zahlen nachschieben, beweist doch, wie tief das geht.“", f:2500, w:-25, m:1, r:"Genial – für dich. Jeder Gegenbeweis macht deine Geschichte jetzt stärker. Du kannst nie mehr widerlegt werden."},
+    {t:"„Die Messwerte sind nachvollziehbar. Ich lag falsch.“", f:-300, w:20, m:0, r:"Ein Teil der Follower geht. Die, die bleiben, vertrauen dir jetzt mehr als vorher."},
+    {t:"Ein Katzenfoto posten und hoffen, dass es keiner merkt.", f:0, w:0, m:0, r:"Die Diskussion läuft ohne dich weiter."}],
+   tech:{n:"Gegenbeweis wird Beweis", d:"Eine Geschichte, die jede Widerlegung in eine neue Ebene der Verschwörung verwandelt, kann nie falsch sein. Genau deshalb lässt sie sich auch nie als wahr belegen. Sie ist gegen die Wirklichkeit abgedichtet.", p:"Welcher Beleg würde mich umstimmen? Wenn keiner – prüfe ich noch?"}},
+
+ { title:"Die Festung", sit:"Eine Lokaljournalistin schreibt einen Faktencheck über deinen Kanal.",
+   q:"Wie reagierst du?",
+   opts:[
+    {t:"„Die Zeitung lebt von Anzeigen der Stadt. Gekauft! Wer ihr glaubt, ist Teil des Problems.“", f:3000, w:-25, m:1, r:"Deine Gemeinschaft schließt die Reihen. Zweifel gilt ab jetzt als Verrat. Niemand liest den Faktencheck."},
+    {t:"„Fairer Artikel. Ab jetzt poste ich nur noch mit Quellen.“", f:-500, w:25, m:0, r:"Weniger Reichweite. Dafür ein Kanal, auf den man sich verlassen kann."},
+    {t:"Die Journalistin blockieren.", f:200, w:-5, m:0, r:"Aus den Augen, aus dem Sinn. Ihre Argumente bleiben trotzdem stehen."}],
+   tech:{n:"Kritiker abstempeln", d:"Wer Kritik pauschal als „gekauft“ erklärt, muss sich nie mit ihren Argumenten befassen. Die Gruppe schottet sich ab, Informationen von außen kommen nicht mehr an.", p:"Prüfe ich das Argument – oder nur den Absender?"}}
+];
+
+const TESTS = [
+ {p:"„Seit der neue Funkmast steht, bellt mein Hund ständig. Denkt mal drüber nach.“", a:0, e:"Zwei Ereignisse gleichzeitig, kein Nachweis eines Zusammenhangs."},
+ {p:"„Ein Ernährungsberater mit eigenem Onlineshop erklärt, warum Leitungswasser krank macht.“", a:3, e:"Fremdes Fachgebiet und ein Geschäft mit der Angst."},
+ {p:"„Wer verdient eigentlich an der neuen Umgehungsstraße? Eben.“", a:2, e:"Ein mögliches Interesse – vorgetragen, als wäre es ein Beweis."},
+ {p:"„Die Faktenchecker widersprechen? Dann wisst ihr ja, dass es stimmt.“", a:4, e:"Der Widerspruch wird selbst zum Beweis umgedeutet."},
+ {p:"„Was verschweigen sie euch über das Schulessen eurer Kinder?!“", a:1, e:"Kinder, Bedrohung, Frage statt Aussage – reine Gefühlsmobilisierung."},
+ {p:"„Die Wissenschaftler sind alle von der Industrie bezahlt. Hört nur noch auf uns.“", a:5, e:"Alle Kritiker pauschal entwertet – die Gruppe schottet sich ab."}
+];
+
+let F=50, W=100, cur=0, manip=0, testRight=0, testCount=0;
+const $=id=>document.getElementById(id);
+
+function show(id){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildRounds(){
+  const box=$('rounds');
+  ROUNDS.forEach((r,i)=>{
+    const s=document.createElement('section');
+    s.className='scene'; s.id='s-r'+i;
+    s.innerHTML=`<div class="kicker">Runde ${i+1} von 6</div><h2>${r.title}</h2>
+      <div class="sit"><div class="h">Lage</div><p>${r.sit}</p></div>
+      <p class="q">${r.q}</p>
+      <div class="opts">${r.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="post">Option ${String.fromCharCode(65+j)}</span>${o.t}</button>`).join('')}</div>
+      <div class="res"></div>`;
+    s.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(i,+b.dataset.j)));
+    box.appendChild(s);
+  });
+}
+
+function start(){ $('hud').style.display='block'; show('s-r0'); }
+
+function animateF(to){
+  const from=parseInt($('fol').textContent.replace(/\D/g,''))||0, t0=performance.now();
+  function step(t){const k=Math.min(1,(t-t0)/700);$('fol').textContent=Math.round(from+(to-from)*k).toLocaleString('de-DE');if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+function setW(){
+  $('wv').textContent=W; const b=$('wbar'); b.style.width=W+'%';
+  b.style.background = W>66?'var(--belegt)':W>33?'var(--amber)':'var(--red)';
+}
+
+function pick(i,j){
+  const r=ROUNDS[i], o=r.opts[j], s=$('s-r'+i);
+  s.querySelectorAll('.opt').forEach(b=>{b.disabled=true; if(+b.dataset.j===j)b.classList.add('picked');});
+  F=Math.max(0,F+o.f); W=Math.max(0,Math.min(100,W+o.w)); manip+=o.m;
+  animateF(F); setW();
+  const fd = o.f>0?`<span class="up">+${o.f.toLocaleString('de-DE')} Follower</span>`:o.f<0?`<span class="down">${o.f.toLocaleString('de-DE')} Follower</span>`:`<span>±0 Follower</span>`;
+  const wd = o.w>0?`<span class="good">+${o.w}% Wahrheit</span>`:o.w<0?`<span class="down">${o.w}% Wahrheit</span>`:`<span>±0% Wahrheit</span>`;
+  const last = i===ROUNDS.length-1;
+  const res=s.querySelector('.res');
+  res.innerHTML=`<p>${o.r}</p><div class="delta">${fd} · ${wd}</div>
+    <div class="tech"><div class="lbl">Trick ${i+1} aufgedeckt</div><h3>${r.tech.n}</h3><p>${r.tech.d}</p>
+    <div class="pf"><b>Prüffrage</b>${r.tech.p}</div></div>
+    <button class="btn" onclick="${last?'finish()':`next(${i+1})`}">${last?'Zur Auflösung →':'Nächste Runde →'}</button>`;
+  res.classList.add('on');
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+
+function next(i){ $('rnd').textContent=(i+1)+'/6'; show('s-r'+i); }
+
+function finish(){
+  $('hud').style.display='none';
+  $('endF').textContent=F.toLocaleString('de-DE'); $('endW').textContent=W+'%';
+  TYPE = manip>=4?'Typ: Der Sturmmacher':manip>=2?'Typ: Der Schwankende':'Typ: Der Leuchtturmwärter';
+  $('endType').textContent=TYPE;
+  if(manip>=4){
+    $('endTitle').textContent='Glückwunsch. Du hast aus einer Lampe eine Verschwörung gemacht.';
+    $('endText').innerHTML=`Sechs Runden, ${F.toLocaleString('de-DE')} Follower – und kein einziger Beleg. Du hast nichts erfunden, was technisch schwer wäre. Du hast nur sechs Tricks benutzt. <b>Genau so schnell geht das – und es wirkt bei jedem Menschen.</b> Der Unterschied: Jetzt kennst du die Tricks.`;
+  } else if(manip>=2){
+    $('endTitle').textContent='Halb Wächter, halb Manipulator.';
+    $('endText').innerHTML=`Manche Runden hast du ehrlich gespielt, manche nicht. Du hast gespürt, wie verlockend die Abkürzung ist: Sie bringt sofort Reichweite. Ehrlichkeit braucht länger – und trägt weiter.`;
+  } else {
+    $('endTitle').textContent='Du hast den harten Weg gewählt.';
+    $('endText').innerHTML=`Wenig Follower, hoher Wahrheitsgehalt. Du hast fast jede Abkürzung ausgelassen – und gesehen, wie wenig Applaus Ehrlichkeit kurzfristig bringt. Dafür ist dein Kanal der einzige in Hafenstedt, dem man vertrauen kann.`;
+  }
+  $('techList').innerHTML=ROUNDS.map((r,i)=>`<div class="sit"><div class="h">Trick ${i+1}</div><p><b>${r.tech.n}</b> – ${r.tech.p}</p></div>`).join('');
+  $('pfList').innerHTML=ROUNDS.map(r=>`<li>${r.tech.p}</li>`).join('');
+  buildTests();
+  show('s-end');
+}
+
+function buildTests(){
+  const names=ROUNDS.map(r=>r.tech.n);
+  $('tests').innerHTML=TESTS.map((t,i)=>`<div class="item" id="t${i}"><div class="postx">${t.p}</div>
+    <div class="chips">${names.map((n,k)=>`<button class="chip" data-k="${k}">${n}</button>`).join('')}</div>
+    <div class="fb"></div></div>`).join('');
+  TESTS.forEach((t,i)=>{
+    $('t'+i).querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>answer(i,+c.dataset.k)));
+  });
+}
+
+function answer(i,k){
+  const t=TESTS[i], el=$('t'+i), names=ROUNDS.map(r=>r.tech.n);
+  el.querySelectorAll('.chip').forEach(c=>{c.disabled=true;const kk=+c.dataset.k;
+    if(kk===t.a)c.classList.add('right'); else if(kk===k)c.classList.add('wrong');});
+  const ok=k===t.a; if(ok)testRight++; testCount++;
+  const fb=el.querySelector('.fb'); fb.style.display='block';
+  fb.innerHTML=(ok?'<span class="good">Richtig.</span> ':`<span class="down">Eher: ${names[t.a]}.</span> `)+t.e;
+  if(testCount===TESTS.length){
+    $('score').textContent=testRight+'/6';
+    $('scoreText').textContent = testRight>=5?'Stark. Du erkennst die Tricks auch in neuen Zusammenhängen.'
+      : testRight>=3?'Gut. Die Prüffragen unten helfen dir beim nächsten Mal.'
+      : 'Die Tricks sind raffiniert – genau deshalb wirken sie. Ein zweiter Durchgang schärft den Blick.';
+    $('testDone').style.display='block';
+    (document.fonts?document.fonts.ready:Promise.resolve()).then(drawCard); setLinks();
+    setTimeout(()=>$('testDone').scrollIntoView({behavior:'smooth',block:'start'}),150);
+  }
+}
+
+/* ===== Viral-Werkzeuge ===== */
+const BASE=location.origin+location.pathname;
+let TYPE='';
+function shareUrl(){return BASE+'?s='+testRight+'&utm_source=share&utm_medium=spiel';}
+function shareText(){return 'Ich habe '+testRight+' von 6 Manipulations-Tricks erkannt. Schaffst du mehr? „Der Leuchtturm-Plan" – bau dir eine Verschwörung in 5 Minuten:';}
+
+function challengeBanner(){
+  const s=parseInt(new URLSearchParams(location.search).get('s'));
+  if(s>=0&&s<=6){const c=$('challenge');c.style.display='block';
+    c.textContent=s===6?'Jemand hat dir dieses Spiel geschickt – mit 6 von 6 Tricks erkannt. Hältst du mit?':'Jemand hat dir dieses Spiel geschickt – mit '+s+' von 6 Tricks erkannt. Schaffst du mehr?';}
+}
+
+function wrap(ctx,text,x,y,maxW,lh){
+  const words=text.split(' ');let line='';
+  for(const w of words){const t=line+w+' ';if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);line=w+' ';y+=lh;}else line=t;}
+  ctx.fillText(line,x,y);return y;
+}
+function drawCard(){
+  const c=$('card'),x=c.getContext('2d');
+  x.fillStyle='#0d0d0d';x.fillRect(0,0,1200,630);
+  // Leuchtturm-Lichtkegel
+  const g=x.createRadialGradient(1040,150,10,1040,150,520);g.addColorStop(0,'rgba(245,196,0,.35)');g.addColorStop(1,'rgba(245,196,0,0)');
+  x.fillStyle=g;x.beginPath();x.moveTo(1040,150);x.lineTo(560,40);x.lineTo(560,330);x.closePath();x.fill();
+  x.fillStyle='#f5c400';x.fillRect(1022,150,36,300);x.fillStyle='#0d0d0d';x.fillRect(1022,230,36,30);x.fillRect(1022,330,36,30);
+  x.fillStyle='#f5c400';x.beginPath();x.arc(1040,140,22,0,7);x.fill();
+  x.fillStyle='#2a2a2a';x.fillRect(0,450,1200,2);
+  x.fillStyle='#f5c400';x.font='500 24px "IBM Plex Mono",monospace';x.fillText('DUNKELFELD.REPORT · DAS SPIEL',70,95);
+  x.fillStyle='#f1ede0';x.font='700 64px "Space Grotesk",sans-serif';x.fillText('Der Leuchtturm-Plan',70,175);
+  x.fillStyle='#f5c400';x.font='700 150px "Space Grotesk",sans-serif';x.fillText(testRight+'/6',70,345);
+  x.fillStyle='#d8d4c8';x.font='400 34px Lora,serif';x.fillText('Manipulations-Tricks erkannt',70,400);
+  x.fillStyle='#8f8b80';x.font='500 22px "IBM Plex Mono",monospace';x.fillText(TYPE.toUpperCase(),70,425+10);
+  x.fillStyle='#f1ede0';x.font='700 40px "Space Grotesk",sans-serif';x.fillText('Schaffst du mehr?',70,530);
+  x.fillStyle='#8f8b80';x.font='400 24px "IBM Plex Mono",monospace';x.fillText(BASE.replace(/^https?:\/\//,''),70,580);
+}
+function setLinks(){
+  const u=encodeURIComponent(shareUrl()),t=encodeURIComponent(shareText());
+  $('sh-wa').href='https://wa.me/?text='+t+'%20'+u;
+  $('sh-tg').href='https://t.me/share/url?url='+u+'&text='+t;
+  $('sh-x').href='https://twitter.com/intent/tweet?text='+t+'&url='+u;
+  $('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('sh-mail').href='mailto:?subject='+encodeURIComponent('Schaffst du mehr als ich?')+'&body='+t+'%20'+u;
+}
+function cardBlob(){return new Promise(r=>$('card').toBlob(r,'image/png'));}
+async function shareNative(){
+  const d={title:'Der Leuchtturm-Plan',text:shareText(),url:shareUrl()};
+  try{
+    const b=await cardBlob();const f=new File([b],'leuchtturm-plan-ergebnis.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({...d,files:[f]});return;}
+    if(navigator.share){await navigator.share(d);return;}
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  copyLink();
+}
+function copyLink(){
+  const t=shareText()+' '+shareUrl();
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>$('shareMsg').textContent='Text und Link kopiert – jetzt einfügen, wo du willst.').catch(()=>$('shareMsg').textContent=t);}
+  else $('shareMsg').textContent=t;
+}
+async function downloadCard(){
+  const b=await cardBlob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='leuchtturm-plan-ergebnis.png';a.click();
+  $('shareMsg').textContent='Bild gespeichert. Den Link kannst du mit „Link kopieren" dazulegen.';
+}
+challengeBanner();
+
+buildRounds();
+</script>
+</body>
+</html>

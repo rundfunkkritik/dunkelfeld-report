@@ -195,6 +195,9 @@ def main():
         print(f"  {GRUEN}✓ fertig{ENDE}")
     if not nur_pruefen and fehler == 0:
         startseite_aktualisieren(cfg)
+        # SEO-Standard (canonical, Description, OG, JSON-LD, Sitemap-Hygiene) nur fuer dunkelfeld.report
+        if os.path.exists("scripts/seo_normalisieren.py") and "dunkelfeld.report" in lies("CNAME"):
+            subprocess.run([sys.executable, "scripts/seo_normalisieren.py"])
         subprocess.run(["git", "add", "-A"])
         subprocess.run(["git", "commit", "-m",
                         f"Neue Artikel: {', '.join(os.path.basename(a) for a in argv)}"])

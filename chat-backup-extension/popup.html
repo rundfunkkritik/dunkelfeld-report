@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 14px system-ui, sans-serif; width: 290px; margin: 0; padding: 14px; color: #1a1a1a; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  button { display: block; width: 100%; margin: 6px 0; padding: 9px; font-size: 14px; border: 0; border-radius: 6px; background: #2b6cb0; color: #fff; cursor: pointer; }
+  button.alt { background: #e2e8f0; color: #1a1a1a; }
+  button:disabled { opacity: .5; cursor: wait; }
+  label { display: block; margin: 8px 0; font-size: 12.5px; }
+  #status { margin-top: 10px; font-size: 12.5px; min-height: 2.6em; color: #444; }
+  #status.err { color: #b00020; }
+</style>
+</head>
+<body>
+  <h1>💾 Chat sichern</h1>
+  <label><input type="checkbox" id="scroll" checked> Lange Chats: erst ganz nach oben laden</label>
+  <button id="all">Alles sichern (MD + HTML + JSON)</button>
+  <button class="alt" data-fmt="md">Nur Markdown (.md)</button>
+  <button class="alt" data-fmt="html">Nur HTML (.html)</button>
+  <button class="alt" data-fmt="json">Nur JSON (.json)</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

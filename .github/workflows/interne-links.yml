@@ -1,0 +1,16 @@
+name: Interne Links prüfen
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', 'scripts/linkcheck.py', '.github/workflows/interne-links.yml']
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/linkcheck.py

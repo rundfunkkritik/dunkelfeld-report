@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Feuerwehrschlauch: Wer flutet, wer profitiert</title>
+<meta name="description" content="Kognitive Dissonanz, Informationsflut und die Methode „Firehose of Falsehood“: was belegt ist, wer sie nutzt, in Ost und West, und wem die Erschöpfung…">
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#141414; --line:#262626;
+    --text:#e6e6e6; --mute:#9a9a9a;
+    --red:#ff2b3d; --cyan:#00d4d4; --gold:#e0c200;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.75}
+  .wrap{max-width:780px;margin:0 auto;padding:56px 22px 90px}
+  .kicker{color:var(--red);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.2;color:#fff;margin-bottom:14px}
+  h1 span{color:var(--gold)}
+  .deck{color:var(--mute);font-size:.98rem;margin-bottom:28px}
+  .meta{display:flex;flex-wrap:wrap;gap:18px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:40px}
+  .meta b{color:var(--cyan);font-weight:600}
+  h2{font-size:1.15rem;color:var(--gold);margin:54px 0 16px;letter-spacing:.02em}
+  h2::before{content:"// ";color:var(--red)}
+  p{margin-bottom:18px}
+  a{color:var(--cyan);text-underline-offset:3px}
+  strong{color:#fff}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);padding:18px 20px;margin:28px 0}
+  .box .t{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:block}
+  .fact{border-left-color:var(--cyan)} .fact .t{color:var(--cyan)}
+  .danger{border-left-color:var(--red)} .danger .t{color:var(--red)}
+  .fair{border-left-color:var(--gold)} .fair .t{color:var(--gold)}
+  .box ul{list-style:none}
+  .box li{padding-left:18px;position:relative;margin-bottom:8px}
+  .box li::before{content:"›";position:absolute;left:0;color:var(--mute)}
+  .pull{border:none;margin:40px 0;padding:24px 0;border-top:1px solid var(--red);border-bottom:1px solid var(--red);font-size:1.2rem;line-height:1.5;color:#fff;text-align:center}
+  .pull cite{display:block;font-size:.72rem;color:var(--mute);font-style:normal;margin-top:12px;letter-spacing:.08em}
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}
+  .cell{background:var(--panel);border:1px solid var(--line);padding:14px}
+  .cell .n{color:var(--red);font-size:1.4rem;font-weight:700}
+  .cell .l{color:#fff;font-size:.85rem;margin-top:4px}
+  .cell .d{color:var(--mute);font-size:.75rem;margin-top:6px}
+  .tl{border-left:2px solid var(--line);margin:24px 0 24px 6px;padding-left:22px}
+  .tl .i{position:relative;margin-bottom:20px}
+  .tl .i::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;background:var(--bg);border:2px solid var(--cyan);border-radius:50%}
+  .tl .i.w::before{border-color:var(--red)}
+  .tl .y{color:var(--cyan);font-size:.78rem;letter-spacing:.08em}
+  .tl .i.w .y{color:var(--red)}
+  .tag{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border:1px solid;margin-left:6px;vertical-align:middle}
+  .ok{color:var(--cyan);border-color:var(--cyan)} .no{color:var(--red);border-color:var(--red)} .q{color:var(--gold);border-color:var(--gold)}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.85rem}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel);color:var(--gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+  svg{display:block;width:100%;height:auto;margin:22px 0}
+  .src{font-size:.78rem;color:var(--mute)}
+  .src ol{padding-left:22px}
+  .src li{margin-bottom:6px}
+  .question{margin-top:54px;padding:22px;border:1px dashed var(--gold);color:#fff}
+  footer{margin-top:60px;font-size:.7rem;color:var(--mute);border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:560px){.grid4{grid-template-columns:1fr}}
+</style>
+<meta name="rubrik" content="cat-medien">
+<meta name="kachel-titel" content="Der Feuerwehrschlauch: Wer flutet, wer profitiert">
+<link rel="canonical" href="https://dunkelfeld.report/der-feuerwehrschlauch-wer-flutet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Der Feuerwehrschlauch: Wer flutet, wer profitiert">
+<meta property="og:url" content="https://dunkelfeld.report/der-feuerwehrschlauch-wer-flutet.html">
+<meta property="og:image" content="https://dunkelfeld.report/og-image.png">
+<meta property="og:description" content="Kognitive Dissonanz, Informationsflut und die Methode „Firehose of Falsehood“: was belegt ist, wer sie nutzt, in Ost und West, und wem die Erschöpfung…">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Der Feuerwehrschlauch: Wer flutet, wer profitiert", "description": "Kognitive Dissonanz, Informationsflut und die Methode „Firehose of Falsehood“: was belegt ist, wer sie nutzt, in Ost und West, und wem die Erschöpfung…", "inLanguage": "de", "url": "https://dunkelfeld.report/der-feuerwehrschlauch-wer-flutet.html", "mainEntityOfPage": "https://dunkelfeld.report/der-feuerwehrschlauch-wer-flutet.html", "image": "https://dunkelfeld.report/og-image.png", "publisher": {"@type": "Organization", "name": "dunkelfeld.report", "url": "https://dunkelfeld.report"}, "dateModified": "2026-12-25"}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Wer kontrolliert wen? · Mechanismen der Meinungsbildung</div>
+  <h1>Der Feuerwehrschlauch:<br><span>Wer flutet, wer profitiert</span></h1>
+  <p class="deck">Kognitive Dissonanz ist alt. Neu ist die Menge. Wie die Methode „Firehose of Falsehood“ funktioniert, warum sie nicht nur in Moskau zu Hause ist und wem die Erschöpfung der Öffentlichkeit strukturell nützt.</p>
+  <div class="meta">
+    <div><b>Stand:</b> 12.12.2026</div>
+    <div><b>Beleglage:</b> Fachstudien, Untersuchungsberichte, Tier-2-Presse</div>
+    <div><b>Motivunterstellung:</b> keine</div>
+  </div>
+
+  <h2>Der Missklang</h2>
+  <p>1957 beschrieb der US-Psychologe Leon Festinger die <strong>kognitive Dissonanz</strong>: den inneren Druck, wenn zwei Überzeugungen, oder Überzeugung und Handeln, nicht zusammenpassen. Der Druck sucht einen Ausweg. Meist nicht über die Wahrheit, sondern über die Rechtfertigung. Im bekanntesten Versuch (Festinger und Carlsmith, 1959) passten Studenten, die für eine Lüge nur einen Dollar bekamen, ihre Meinung stärker an als jene mit zwanzig Dollar.</p>
+
+  <div class="box fact">
+    <span class="t">Factbox · Was die Forschung trägt</span>
+    <ul>
+      <li>Wiederholung macht Aussagen glaubwürdiger, auch gegen eigenes Wissen (Fazio u. a., 2015). <span class="tag ok">belegt</span></li>
+      <li>Erinnerung verschiebt sich zur heutigen Haltung: 10.776 Befragte in Deutschland und Österreich erinnerten ihre Corona-Sorge passend zum Impfstatus (Sprengholz u. a., Nature 2023). <span class="tag ok">belegt</span></li>
+      <li>Unsicherheit verstärkt die Neigung zu geschlossenen Gruppen und autoritären Führungsfiguren (Hogg, 2014). <span class="tag ok">belegt</span></li>
+      <li>Das klassische Dissonanz-Experiment hielt einer Großreplikation mit 39 Laboren und rund 4.900 Teilnehmern nicht stand (Vaidis u. a., 2024). <span class="tag q">Theorie wackelt</span></li>
+    </ul>
+  </div>
+
+  <h2>Die Flut in Zahlen</h2>
+  <p>„Ein Reichtum an Information erzeugt eine Armut an Aufmerksamkeit“, schrieb Herbert Simon 1971. Heute ist das messbar. Der Reuters Institute Digital News Report 2025 zeigt für Deutschland:</p>
+
+  <svg viewBox="0 0 700 250" role="img" aria-label="Balkendiagramm: Nachrichtenvermeidung in Deutschland 2024 69 Prozent, 2025 71 Prozent; 18- bis 24-Jährige erschöpft von Menge 43 Prozent; Vermeider mit Hauptgrund schlechte Laune 48 Prozent">
+    <style>.lb{font:12px 'JetBrains Mono',monospace;fill:#9a9a9a}.vl{font:bold 14px 'JetBrains Mono',monospace;fill:#fff}</style>
+    <text x="0" y="18" class="lb" fill="#e0c200" style="fill:#e0c200">NACHRICHTEN-VERMEIDUNG DEUTSCHLAND · REUTERS DNR</text>
+    <g transform="translate(0,40)">
+      <text x="0" y="22" class="lb">2024: meiden Nachrichten</text>
+      <rect x="250" y="6" width="0" height="24" fill="#00d4d4"><animate attributeName="width" from="0" to="290" dur="1.2s" fill="freeze"/></rect>
+      <text x="550" y="24" class="vl">69 %</text>
+    </g>
+    <g transform="translate(0,85)">
+      <text x="0" y="22" class="lb">2025: meiden Nachrichten</text>
+      <rect x="250" y="6" width="0" height="24" fill="#ff2b3d"><animate attributeName="width" from="0" to="298" dur="1.2s" fill="freeze"/></rect>
+      <text x="558" y="24" class="vl">71 %</text>
+    </g>
+    <g transform="translate(0,130)">
+      <text x="0" y="22" class="lb">Vermeider: Grund Laune</text>
+      <rect x="250" y="6" width="0" height="24" fill="#e0c200"><animate attributeName="width" from="0" to="202" dur="1.2s" fill="freeze"/></rect>
+      <text x="462" y="24" class="vl">48 %</text>
+    </g>
+    <g transform="translate(0,175)">
+      <text x="0" y="22" class="lb">18–24: von Menge erschöpft</text>
+      <rect x="250" y="6" width="0" height="24" fill="#e0c200"><animate attributeName="width" from="0" to="181" dur="1.2s" fill="freeze"/></rect>
+      <text x="441" y="24" class="vl">43 %</text>
+    </g>
+  </svg>
+  <p class="src">Quelle: Leibniz-Institut für Medienforschung (HBI), deutsche Ergebnisse Reuters DNR 2025. „Meiden“ = zumindest gelegentlich aktiv. 48 % und 43 % beziehen sich auf Teilgruppen.</p>
+
+  <h2>Die Methode</h2>
+  <p>2016 beschrieben Christopher Paul und Miriam Matthews (RAND Corporation) ein Muster, das sie <strong>„Firehose of Falsehood“</strong> nannten. Es will nicht überzeugen, sondern übertönen. Vier Merkmale:</p>
+
+  <div class="grid4">
+    <div class="cell"><div class="n">01</div><div class="l">Hohe Menge, viele Kanäle</div><div class="d">Dieselbe Erzählung überall zugleich.</div></div>
+    <div class="cell"><div class="n">02</div><div class="l">Schnell, ständig, wiederholt</div><div class="d">Der erste Eindruck gewinnt, Korrekturen kommen zu spät.</div></div>
+    <div class="cell"><div class="n">03</div><div class="l">Ohne Bindung an Fakten</div><div class="d">Wahrheit ist optional, Wirkung zählt.</div></div>
+    <div class="cell"><div class="n">04</div><div class="l">Ohne Bindung an Widerspruchsfreiheit</div><div class="d">Heute A, morgen B. Die Verwirrung ist der Effekt.</div></div>
+  </div>
+
+  <div class="box danger">
+    <span class="t">Dangerbox · Die Falle im Begriff</span>
+    <p style="margin:0">RAND schrieb über Russland, und so wird der Begriff meist benutzt. Wer ihn nur auf Moskau anwendet, übersieht, dass jedes der vier Merkmale auch in westlichen Demokratien dokumentiert ist. Und RAND selbst arbeitet überwiegend im Auftrag von US-Regierungsstellen. Die Beschreibung ist treffend. Der Beschreiber ist nicht neutral.</p>
+  </div>
+
+  <h2>Zeitleiste: Ost und West</h2>
+  <div class="tl">
+    <div class="i"><div class="y">21.12.1954</div>Eine Weltuntergangsgruppe bei Chicago wartet vergeblich. Festinger u. a. machen daraus 1956 „When Prophecy Fails“. 2026 zieht der Historiker Thomas Kelly die Kernaussagen des Buchs in Zweifel.</div>
+    <div class="i"><div class="y">1957 / 1959</div>Theorie der kognitiven Dissonanz; Ein-Dollar-Experiment.</div>
+    <div class="i w"><div class="y">10.10.1990</div><strong>PR:</strong> „Nayirah“ berichtet US-Abgeordneten von Babys, die aus Brutkästen gerissen wurden. Sie ist die Tochter des kuwaitischen Botschafters, die Kampagne läuft über Hill &amp; Knowlton. Amnesty findet später keine verlässlichen Belege.</div>
+    <div class="i w"><div class="y">2002 / 2003</div><strong>Regierungen:</strong> Irak-Dossier in London, Powell-Rede vor der UN in New York.</div>
+    <div class="i"><div class="y">09.07.2004</div>US-Senat: Kernaussagen zu Massenvernichtungswaffen „übertrieben oder nicht gedeckt“. Powell-Rede: viele Angaben „übertrieben, irreführend oder falsch“.</div>
+    <div class="i w"><div class="y">April 2008</div><strong>Militär und Medien:</strong> New York Times deckt auf, dass das Pentagon pensionierte Generäle als TV-Experten mit Botschaften versorgte. Pulitzer-Preis 2009.</div>
+    <div class="i"><div class="y">06.07.2016</div>Chilcot-Bericht: Bedrohung wurde „mit einer Gewissheit präsentiert, die nicht gerechtfertigt war“.</div>
+    <div class="i w"><div class="y">Juli 2016</div><strong>Russland:</strong> RAND beschreibt den „Firehose of Falsehood“.</div>
+    <div class="i w"><div class="y">2018</div><strong>Partei/Wahlkampf:</strong> Steve Bannon: Der Weg, mit den Medien umzugehen, sei, „die Zone mit Mist zu fluten“. <strong>Plattform:</strong> Facebook stellt den Feed um, interne Forscher nennen ihn danach „einen wütenderen Ort“.</div>
+    <div class="i"><div class="y">2024 / 2025</div>Großreplikation stellt Dissonanz-Klassiker in Frage; 71 % der Deutschen meiden Nachrichten zumindest gelegentlich.</div>
+  </div>
+
+  <div class="pull">„Wenn alle immer lügen, glaubt man am Ende nicht die Lügen, sondern gar nichts mehr. Und mit einem solchen Volk kann man dann tun, was man will.“<br><small>Hannah Arendt, Interview 1974, sinngemäß übersetzt · NYRB 1978</small></div>
+
+  <h2>Die Psychiater-These</h2>
+  <p>Im Netz kursiert, „namhafte Psychiater“ hätten bestätigt, die Flut widersprüchlicher Botschaften solle die Menschen absichtlich verwirren, damit sie steuerbar werden. Geprüft:</p>
+  <table>
+    <tr><th>Aussage</th><th>Wer</th><th>Status</th></tr>
+    <tr><td>Totalitäre Systeme brechen Menschen mit Angst und Dauerdruck; auch Demokratien sind nicht immun</td><td>Joost Meerloo, Psychiater, „The Rape of the Mind“ (1956)</td><td><span class="tag ok">belegt als Buchthese</span></td></tr>
+    <tr><td>Dauerlügen führen dazu, dass niemand mehr etwas glaubt und sich nicht mehr entscheiden kann</td><td>Hannah Arendt, Philosophin (1974)</td><td><span class="tag ok">belegt als Zitat</span></td></tr>
+    <tr><td>Unsicherheit macht empfänglicher für autoritäre Führung</td><td>Michael Hogg, Sozialpsychologe</td><td><span class="tag ok">belegt, Forschung</span></td></tr>
+    <tr><td>Fluten als erklärte Strategie</td><td>Steve Bannon (2018); RAND über Russland (2016)</td><td><span class="tag ok">belegt im Einzelfall</span></td></tr>
+    <tr><td>Westliche Regierungen und Medien setzen die Flut allgemein und planvoll ein, um die Bevölkerung steuerbar zu machen; Psychiater bestätigen das</td><td>keine Fachquelle gefunden</td><td><span class="tag no">nicht belegt</span></td></tr>
+  </table>
+
+  <h2>Cui bono</h2>
+  <p>Die Frage ist nicht, wer böse ist. Die Frage ist, welche Strukturen von einer erschöpften, verwirrten Öffentlichkeit profitieren, unabhängig von Absichten.</p>
+  <table>
+    <tr><th>Akteur</th><th>Struktureller Anreiz</th></tr>
+    <tr><td>Plattformen</td><td>Werbeerlöse hängen an Verweildauer. Empörung erzeugt Interaktion. Laut internen Facebook-Dokumenten verstärkte der Algorithmus genau das.</td></tr>
+    <tr><td>Regierungen</td><td>Wer Fehler einräumt, verliert politisch. Korrekturen kommen leise, Ankündigungen laut. Die Irak-Berichte erschienen Jahre nach dem Krieg.</td></tr>
+    <tr><td>Parteien und Kampagnen</td><td>Wer den Gegner übertönt, muss nicht überzeugen. Bannon hat das offen ausgesprochen.</td></tr>
+    <tr><td>PR-Branche</td><td>Kampagnen werden nach Wirkung bezahlt, nicht nach Wahrheit. Der Fall Nayirah zeigt, wie das aussehen kann.</td></tr>
+    <tr><td>Medien</td><td>Konkurrenz um Klicks belohnt Tempo und Zuspitzung. Korrekturen bringen keine Reichweite.</td></tr>
+  </table>
+
+  <div class="box fair">
+    <span class="t">Fairnessbox · Was dagegen spricht</span>
+    <ul>
+      <li>Widersprüche entstehen oft aus echter Unsicherheit. Wer in einer Krise Empfehlungen ändert, kann schlicht dazulernen.</li>
+      <li>Die Flut lässt sich ohne Plan erklären: billige Verbreitung, Werbemodell, Konkurrenz. Struktur ist nicht Verschwörung.</li>
+      <li>Die Dissonanztheorie selbst ist angeschlagen. Sie taugt nicht als Etikett, um Andersdenkende zu entwerten.</li>
+      <li>Laut Reuters-Report ist die Laune der häufigste Grund für Nachrichtenvermeidung, nicht Verwirrung.</li>
+      <li>Demokratien haben im Fall Irak selbst aufgeklärt: Senat und Chilcot-Untersuchung legten die Fehler offen. In Autokratien fehlt dieser Mechanismus.</li>
+    </ul>
+  </div>
+
+  <h2>Der Filter</h2>
+  <p>Gegen einen Feuerwehrschlauch hilft kein zweiter Schlauch. Es hilft ein Filter. Drei Fragen vor jedem Teilen: <strong>Wer sagt das, und ist die Quelle sichtbar? Fakt, Deutung oder Vermutung? Würde ich es auch glauben, wenn es meiner Seite schadet?</strong> Dazu eine Regel: Wer etwas behauptet, muss es belegen, nicht wer es bezweifelt.</p>
+
+  <div class="question">Wenn sieben von zehn Menschen Nachrichten zumindest zeitweise meiden, wer füllt dann den Raum, den sie frei lassen?</div>
+
+  <h2>Quellen</h2>
+  <div class="src">
+    <ol>
+      <li>Festinger &amp; Carlsmith (1959), Cognitive Consequences of Forced Compliance — <a href="https://psychclassics.yorku.ca/Festinger/" target="_blank" rel="noopener">psychclassics.yorku.ca</a></li>
+      <li>Vaidis, Sleegers u. a. (2024), Multilab Replication of the Induced-Compliance Paradigm — <a href="https://journals.sagepub.com/doi/10.1177/25152459231213375" target="_blank" rel="noopener">journals.sagepub.com</a>; Zusammenfassung <a href="https://www.psychologicalscience.org/observer/multilab-replication-cognitive-dissonance" target="_blank" rel="noopener">psychologicalscience.org</a></li>
+      <li>Kelly (2026), Debunking „When Prophecy Fails“, J. Hist. Behav. Sci. — <a href="https://gwern.net/doc/psychology/cognitive-bias/2025-kelly.pdf" target="_blank" rel="noopener">gwern.net (PDF)</a></li>
+      <li>Fazio u. a. (2015), Knowledge does not protect against illusory truth — <a href="https://pubmed.ncbi.nlm.nih.gov/26301795/" target="_blank" rel="noopener">pubmed</a></li>
+      <li>Sprengholz u. a. (2023), Nature 623 — <a href="https://www.nature.com/articles/s41586-023-06674-5" target="_blank" rel="noopener">nature.com</a></li>
+      <li>Hogg (2014), Uncertainty-Identity Theory — <a href="https://www.psychologicalscience.org/publications/observer/obsonline/extremist-groups-appeal-to-those-uncertain-about-identity.html" target="_blank" rel="noopener">psychologicalscience.org</a></li>
+      <li>Leibniz-HBI, Reuters DNR 2025 Deutschland — <a href="https://leibniz-hbi.de/en/hbi-news/pressinfo/german-findings-of-the-reuters-institute-digital-news-report-2025/" target="_blank" rel="noopener">leibniz-hbi.de</a></li>
+      <li>Simon (1971), zitiert nach — <a href="https://conversableeconomist.com/2015/08/17/economics-of-information-overload-thoughts-from-herb-simon/" target="_blank" rel="noopener">conversableeconomist.com</a></li>
+      <li>Paul &amp; Matthews (2016), The Russian „Firehose of Falsehood“ Propaganda Model, RAND — <a href="https://www.rand.org/pubs/perspectives/PE198.html" target="_blank" rel="noopener">rand.org</a></li>
+      <li>US-Senat, Schlussfolgerungen Irak-Bericht (2004) — <a href="https://www.nbcnews.com/id/wbna5403731" target="_blank" rel="noopener">nbcnews.com</a></li>
+      <li>Chilcot-Bericht, Hauptbefunde (2016) — <a href="https://www.irishtimes.com/news/world/uk/chilcot-report-summary-of-main-findings-1.2712364" target="_blank" rel="noopener">irishtimes.com</a></li>
+      <li>Nayirah-Aussage (1990) — <a href="https://en.wikipedia.org/wiki/Nayirah_testimony" target="_blank" rel="noopener">wikipedia.org</a></li>
+      <li>Pulitzer 2009, David Barstow (Pentagon-Analysten) — <a href="https://www.pulitzer.org/winners/david-barstow" target="_blank" rel="noopener">pulitzer.org</a></li>
+      <li>Bannon-Zitat (2018) — <a href="https://amp.cnn.com/cnn/2021/11/16/media/steve-bannon-reliable-sources" target="_blank" rel="noopener">cnn.com</a></li>
+      <li>Facebook Files, Algorithmus 2018 — <a href="https://www.cjr.org/the_media_today/journal-series-reveals-concerns-inaction-at-facebook.php" target="_blank" rel="noopener">cjr.org</a></li>
+      <li>Arendt, Interview 1974 — <a href="https://www.nybooks.com/articles/1978/10/26/hannah-arendt-from-an-interview/" target="_blank" rel="noopener">nybooks.com</a></li>
+      <li>Joost Meerloo — <a href="https://en.wikipedia.org/wiki/Joost_Meerloo" target="_blank" rel="noopener">wikipedia.org</a></li>
+    </ol>
+  </div>
+
+  <footer>
+    dunkelfeld.report · Wer kontrolliert wen? · Strukturanalyse ohne Motivunterstellung. Schlüsse zieht der Leser.<br>
+    KI-Transparenzhinweis (Art. 50 EU-KI-VO): Recherche und Entwurf mit Unterstützung von Claude (Anthropic), redaktionell geprüft. Verantwortlich: Manfred Seeböck.
+  </footer>
+
+</div>
+<!-- LEGAL-FOOTER -->
+<div style="max-width:720px;margin:2rem auto;padding:1.2rem;text-align:center;font-family:'Courier New',monospace;font-size:0.7rem;color:#52525b;border-top:1px solid #2a2a2e;">
+  <a href="impressum.html" style="color:#e8c547;text-decoration:none;">Impressum</a> · <a href="datenschutz.html" style="color:#e8c547;text-decoration:none;">Datenschutz</a>
+</div>
+</body>
+</html>

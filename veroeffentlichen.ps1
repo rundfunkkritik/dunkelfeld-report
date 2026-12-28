@@ -8,6 +8,11 @@ $ErrorActionPreference = 'Continue'
 git pull --rebase --autostash
 if ($LASTEXITCODE -ne 0) { Write-Host "ABBRUCH: pull --rebase fehlgeschlagen." -ForegroundColor Red; exit 1 }
 
+# Redaktions-Sperre: stoppt bei Bildbriefing, Ghost-Daten, "nicht publizieren" usw.
+if (-not (Get-Command python -ErrorAction SilentlyContinue)) { Write-Host "ABBRUCH: Python nicht gefunden, Redaktions-Check nicht moeglich." -ForegroundColor Red; exit 1 }
+python scripts/redaktionscheck.py
+if ($LASTEXITCODE -ne 0) { Write-Host "ABBRUCH: Redaktions-Check nicht bestanden. Es wurde nichts hochgeladen." -ForegroundColor Red; exit 1 }
+
 git add -A
 $geaendert = @(git diff --cached --name-only)
 if ($geaendert.Count -eq 0) { Write-Host "Nichts zu veroeffentlichen (keine Aenderungen)."; exit 0 }

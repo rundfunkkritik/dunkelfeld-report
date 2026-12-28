@@ -21,6 +21,8 @@ Was das Skript macht (pro Datei):
 Das Portal wird automatisch erkannt (CNAME-Datei im Repo).
 """
 import os, re, sys, subprocess, datetime
+sys.dont_write_bytecode = True  # kein __pycache__ im Repo
+from redaktionscheck import funde_in
 
 # ---------------------------------------------------------------- Konfiguration
 SITES = {
@@ -93,6 +95,8 @@ def pruefe(fn, cfg):
     for link in set(re.findall(r'href="([a-z0-9_\-]+\.html)"', s)):
         if not os.path.exists(link) and link != os.path.basename(fn):
             probleme.append(f"Link ins Leere: {link}")
+    for name, stelle in funde_in(fn):
+        probleme.append(f"Interne Notiz ({name}): … {stelle} …")
     return probleme
 
 def meta(fn, name):

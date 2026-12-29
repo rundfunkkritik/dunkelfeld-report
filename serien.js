@@ -26,8 +26,8 @@
       ["kurswechsel_klimakaste_reisefreiheit.html", "Teil 2 — Für die Auserwählten gelten andere Regeln"]
     ]},
     { name: "UK-Grooming & institutionelles Schweigen", parts: [
-      ["dossier-001-grooming-uk.html", "Dossier 001 — Großbritannien: Skandal und Schweigen"],
-      ["dossier-002.html", "Dossier 002 — Jahrzehnte des Schweigens"],
+      ["dossier-001-grooming-uk.html", "Dossier 001 — Grooming Gangs: Der Skandal und die Antwort des Staates"],
+      ["dossier-002.html", "Dossier 002 — Wer schweigen durfte und wer schweigen sollte"],
       ["dossier-003-uk-grooming-gangs.html", "Dossier 003 — Grooming Gangs UK, dokumentiert"],
       ["dossier-004-westminster-establishment.html", "Dossier 004 — Westminster & Establishment"]
     ]}

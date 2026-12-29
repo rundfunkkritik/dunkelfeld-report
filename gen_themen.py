@@ -159,7 +159,7 @@ E = [
  ("ventotene","Das Manifest von Ventotene","staat"),
  ("dossier_institutionen","Dossier: Auf wessen Schultern stehen wir?","staat"),
  ("dunkelfeld_strukturen","Das Krankmachersystem","staat"),
- ("dossier-002","Dossier: Jahrzehnte des Schweigens","staat"),
+ ("dossier-002","Dossier 002: Wer schweigen durfte und wer schweigen sollte","staat"),
 
  ("artikel-028-migration-governance","Wer steuert die Ströme?","migration"),
  ("ditib-diyanet-einflussnahme","DITIB und Diyanet","migration"),
@@ -185,8 +185,8 @@ E = [
  ("mutter-teresa-mythos","Mutter Teresa: Mythos und Aktenlage","kirche"),
 
  ("artikel-031-fabrik-der-traumata","Fabrik der Traumata","kinder"),
- ("dossier-001-grooming-uk","Dossier 001: Großbritannien – Skandal und Schweigen","kinder"),
- ("dossier-003-uk-grooming-gangs","Dossier 003: UK Grooming Gangs","kinder"),
+ ("dossier-001-grooming-uk","Dossier 001: Grooming Gangs: Der Skandal und die Antwort des Staates","kinder"),
+ ("dossier-003-uk-grooming-gangs","Dossier 003: Grooming Gangs: Die Chronologie mit Quellen","kinder"),
  ("dossier-004-westminster-establishment","Dossier 004: Westminster & Establishment","kinder"),
  ("dossier-002-ausbeutungssysteme","Dossier 002: Globale Ausbeutungssysteme","kinder"),
  ("dossier-kentler","Dossier: Das Kentler-Netzwerk","kinder"),

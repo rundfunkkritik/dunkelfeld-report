@@ -7,3 +7,7 @@
 ## Redaktions-Sperre
 
 Vor jedem Push `python scripts/redaktionscheck.py` ausführen (auch Claude Code!). Bei einem Fund nicht pushen, erst die interne Notiz entfernen. `veroeffentlichen.ps1` und `scripts/veroeffentlichen.py` prüfen automatisch. Wer direkt auf GitHub hochlädt, umgeht die Sperre: Dann schlägt nur die Prüfung „Interne Notizen prüfen“ Alarm, die Seite ist trotzdem online.
+
+## Leserpost-Hinweis
+
+Neue Artikel bekommen vor `</body>` die Zeile `<script src="leserpost.js" defer></script>`.

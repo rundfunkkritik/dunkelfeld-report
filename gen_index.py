@@ -553,7 +553,7 @@ RAW = r'''<!DOCTYPE html>
         <span class="card-nr dossier-nr">DOSSIER 005b</span>
         <span class="card-body">
           <span class="card-title">Post Office / Horizon</span>
-          <span class="card-desc">Wie ein Staatsunternehmen 700 Unschuldige zerstörte</span>
+          <span class="card-desc">Wie ein Staatsunternehmen mehr als 900 Unschuldige zerstörte</span>
         </span>
         <span class="card-arrow">→</span>
       </a>
